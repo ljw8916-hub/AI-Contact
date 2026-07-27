@@ -3,125 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>폐기물처분부담금 안내</title>
+  <title>폐기물처분부담금제도 안내</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="app-header">
-    <button type="button" class="app-title" id="headerTitle">폐기물처분부담금 안내</button>
-    <span class="breadcrumb" id="breadcrumb"></span>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-slate-100 font-sans text-slate-600 antialiased pt-[4.25rem] md:pt-[4.5rem]">
+
+  <header class="app-header fixed top-0 left-0 z-[1000] flex h-[4.25rem] md:h-[4.5rem] w-full items-center justify-between border-b border-white/80 bg-white/60 px-4 md:px-8 backdrop-blur-md shadow-lg shadow-slate-200/50">
+    <button type="button" class="app-title text-lg md:text-xl font-bold text-slate-800 transition-colors hover:text-blue-500 py-2" id="headerTitle">폐기물처분부담금제도 안내</button>
+    <span class="breadcrumb text-base text-slate-600" id="breadcrumb"></span>
   </header>
 
-  <main class="app-main">
+  <main class="app-main min-h-[calc(100vh-4.25rem)] md:min-h-[calc(100vh-4.5rem)]">
     <!-- 메인페이지 -->
     <section id="page-main" class="page page-active">
-      <div class="main-container">
+      <div class="main-container mx-auto max-w-6xl space-y-6 px-4 py-6 md:px-8 md:py-8">
         <a
           href="https://youtu.be/JN0iEpybuzc?si=ZBkt4kC6xBkvvUni"
-          class="video-btn"
+          class="video-btn animate-item group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500/90 px-6 py-4 text-base md:text-lg font-semibold text-white shadow-lg shadow-slate-200/50 transition-colors hover:bg-blue-500 active:scale-[0.99]"
           target="_blank"
           rel="noopener noreferrer"
-        >▶ 제도 소개 영상 보기</a>
+        >
+          <span class="text-xl leading-none">▶</span>
+          <span>제도 소개 영상 보기</span>
+        </a>
 
-        <div class="category-grid">
+        <div class="category-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <!-- 신고 -->
-          <div class="category-column">
-            <div class="category-header category-header--report">
-              <span class="category-icon">📋</span>
-              <span class="category-name">신고</span>
+          <div class="category-column glass-panel animate-item rounded-2xl border border-white/80 bg-white/60 p-6 shadow-lg shadow-slate-200/50 backdrop-blur-md md:p-8">
+            <div class="category-header category-header--report flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-4">
+              <span class="category-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl">📋</span>
+              <span class="category-name text-lg md:text-xl font-bold text-slate-800">신고</span>
             </div>
-            <ul class="menu-list">
+            <ul class="menu-list space-y-2">
               <li>
-                <button type="button" class="menu-item" data-page="eligibility" data-breadcrumb="신고 &gt; 신고대상여부">
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="eligibility" data-breadcrumb="신고 &gt; 신고대상여부">
                   <span>신고대상여부</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </button>
               </li>
               <li>
-                <button type="button" class="menu-item" data-page="obligator" data-breadcrumb="신고 &gt; 납부의무자 및 징수기관">
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="obligator" data-breadcrumb="신고 &gt; 납부의무자 및 징수기관">
                   <span>납부의무자 및 징수기관</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="report-preview" data-breadcrumb="신고 &gt; 실적신고서 미리보기">
+                  <span>실적신고서 미리보기</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </button>
               </li>
             </ul>
           </div>
 
           <!-- 감면 -->
-          <div class="category-column">
-            <div class="category-header category-header--reduction">
-              <span class="category-icon">💚</span>
-              <span class="category-name">감면</span>
+          <div class="category-column glass-panel animate-item rounded-2xl border border-white/80 bg-white/60 p-6 shadow-lg shadow-slate-200/50 backdrop-blur-md md:p-8">
+            <div class="category-header category-header--reduction flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-4">
+              <span class="category-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl">💚</span>
+              <span class="category-name text-lg md:text-xl font-bold text-slate-800">감면</span>
             </div>
-            <ul class="menu-list">
+            <ul class="menu-list space-y-2">
               <li>
-                <button type="button" class="menu-item" data-page="reduction" data-breadcrumb="감면 &gt; 내 감면 찾기">
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="reduction" data-breadcrumb="감면 &gt; 내 감면 찾기">
                   <span>내 감면 찾기</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </button>
               </li>
             </ul>
           </div>
 
           <!-- 납부 -->
-          <div class="category-column">
-            <div class="category-header category-header--payment">
-              <span class="category-icon">💰</span>
-              <span class="category-name">납부</span>
+          <div class="category-column glass-panel animate-item rounded-2xl border border-white/80 bg-white/60 p-6 shadow-lg shadow-slate-200/50 backdrop-blur-md md:p-8">
+            <div class="category-header category-header--payment flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-4">
+              <span class="category-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl">💰</span>
+              <span class="category-name text-lg md:text-xl font-bold text-slate-800">납부</span>
             </div>
-            <ul class="menu-list">
+            <ul class="menu-list space-y-2">
               <li>
-                <button type="button" class="menu-item" data-page="calculator" data-breadcrumb="납부 &gt; 부담금 모의계산기">
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="calculator" data-breadcrumb="납부 &gt; 부담금 모의계산기">
                   <span>부담금 모의계산기</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </button>
               </li>
             </ul>
           </div>
 
           <!-- 기타 -->
-          <div class="category-column">
-            <div class="category-header category-header--etc">
-              <span class="category-icon">📎</span>
-              <span class="category-name">기타</span>
+          <div class="category-column glass-panel animate-item rounded-2xl border border-white/80 bg-white/60 p-6 shadow-lg shadow-slate-200/50 backdrop-blur-md md:p-8">
+            <div class="category-header category-header--etc flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-4">
+              <span class="category-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl">📎</span>
+              <span class="category-name text-lg md:text-xl font-bold text-slate-800">기타</span>
             </div>
-            <ul class="menu-list">
+            <ul class="menu-list space-y-2">
               <li>
                 <a
                   href="https://www.re.or.kr/info/listTranPage.do"
-                  class="menu-item menu-item--link"
+                  class="menu-item menu-item--link group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <span>폐기물 수집·운반업체</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </a>
               </li>
               <li>
                 <a
                   href="https://www.re.or.kr/info/listTrtmPage.do"
-                  class="menu-item menu-item--link"
+                  class="menu-item menu-item--link group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <span>재활용·처분업체</span>
-                  <span class="menu-arrow">&gt;</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
                 </a>
+              </li>
+              <li>
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="contact" data-breadcrumb="기타 &gt; 본사 및 환경본부 연락처">
+                  <span>본사 및 환경본부 연락처</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
+                </button>
               </li>
             </ul>
           </div>
+        </div>
+
+        <div class="main-logo-wrap animate-item flex justify-center pt-5 pb-2 md:pt-6 md:pb-3">
+          <img
+            src="assets/한국환경공단_로고_검정_.png"
+            alt="한국환경공단"
+            class="main-logo h-auto w-full max-w-[120px] object-contain opacity-90 sm:max-w-[150px] md:max-w-[180px]"
+            width="180"
+            height="40"
+            decoding="async"
+          >
         </div>
       </div>
     </section>
 
     <!-- 신고대상여부 -->
     <section id="page-eligibility" class="page">
-      <div class="subpage-wrap">
-        <button type="button" class="btn-back" data-back="main">← 메인으로</button>
-        <h1 class="page-title">신고대상여부 확인</h1>
-        <div class="card">
+      <div class="subpage-wrap mx-auto max-w-2xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800">신고대상여부 확인</h1>
+        <div class="card animate-item">
           <form id="eligibilityForm" class="form" novalidate>
             <div class="form-group">
               <label class="form-label" for="eligibilityYear">처분연도</label>
@@ -154,31 +193,64 @@
               <div id="eligibilityWasteAlert" class="waste-alert" hidden></div>
             </div>
 
-            <div class="form-group">
-              <span class="form-label">처리방법</span>
-              <div class="radio-group">
-                <label class="radio-label">
-                  <input type="radio" name="eligibilityMethod" value="매립">
-                  <span>매립</span>
-                </label>
-                <label class="radio-label">
-                  <input type="radio" name="eligibilityMethod" value="소각">
-                  <span>소각</span>
-                </label>
-              </div>
-            </div>
-
             <button type="submit" class="btn-primary" id="eligibilitySubmitBtn">대상여부 확인하기</button>
           </form>
           <div id="eligibilityResult" class="result-area" hidden></div>
         </div>
       </div>
     </section>
+
+    <section id="page-report-preview" class="page">
+      <div class="subpage-wrap subpage-wrap--wide mx-auto max-w-5xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item report-preview-no-print" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800 report-preview-no-print">실적신고서 미리보기</h1>
+
+        <p class="report-preview-disclaimer report-preview-no-print">
+          ※ 이 도구는 전산신고 전 자료를 미리 확인하기 위한 참고용 기능입니다.<br>
+          실적신고는 반드시 폐기물처분부담금제도 전산시스템을 통해 진행해주세요.<br>
+          여기서 정리된 정보는 전산시스템 입력 시 참고용으로만 활용하시기 바랍니다.
+        </p>
+
+        <div class="card animate-item report-preview-input-panel report-preview-no-print">
+          <h2 class="form-label report-preview-section-title">조회 조건</h2>
+          <div class="form-group report-preview-filter-year-only">
+            <label class="form-label" for="reportPreviewFilterYear">배출연도</label>
+            <select id="reportPreviewFilterYear" class="form-select">
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024" selected>2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+
+          <h2 class="form-label report-preview-section-title">실적·필증 자료</h2>
+          <div class="form-group">
+            <label class="form-label" for="reportPreviewDataFile">올바로 실적보고서·신고증명서(PDF) 첨부</label>
+            <input type="file" id="reportPreviewDataFile" class="form-input report-preview-file" accept=".pdf,application/pdf">
+            <p class="report-preview-file-name" id="reportPreviewDataFileName">선택된 파일 없음</p>
+            <p class="report-preview-upload-note">※ 보다 정확한 신고서 미리보기를 위해 올바로 실적보고서 첨부 요망</p>
+            <p class="report-preview-extract-status" id="reportPreviewExtractStatus" hidden></p>
+          </div>
+
+          <div class="form-group report-preview-corp-reg-wrap">
+            <label class="form-label" for="reportPreviewCorpRegDirect">법인등록번호 (직접 입력)</label>
+            <input type="text" id="reportPreviewCorpRegDirect" class="form-input" placeholder="000000-0000000" autocomplete="off">
+          </div>
+
+          <button type="button" class="btn-primary report-preview-run-btn" id="reportPreviewRunBtn">실적서 미리보기</button>
+        </div>
+
+        <div id="reportPreviewFormOutput" class="gov-form-wrap" hidden></div>
+      </div>
+    </section>
+
     <section id="page-obligator" class="page">
-      <div class="subpage-wrap subpage-wrap--wide">
-        <button type="button" class="btn-back" data-back="main">← 메인으로</button>
-        <h1 class="page-title">납부의무자 및 징수기관</h1>
-        <div class="card">
+      <div class="subpage-wrap subpage-wrap--wide mx-auto max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800">납부의무자 및 징수기관</h1>
+        <div class="card animate-item">
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -226,12 +298,13 @@
         </div>
       </div>
     </section>
-    <section id="page-reduction" class="page">
-      <div class="subpage-wrap">
-        <button type="button" class="btn-back" data-back="main">← 메인으로</button>
-        <h1 class="page-title">내 감면 찾기</h1>
 
-        <div class="reduction-phase-tabs" role="tablist">
+    <section id="page-reduction" class="page">
+      <div class="subpage-wrap mx-auto max-w-2xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800">내 감면 찾기</h1>
+
+        <div class="reduction-phase-tabs animate-item flex flex-col sm:flex-row gap-3" role="tablist">
           <button type="button" class="phase-tab is-active" id="reductionPhase1Tab" data-phase="1" role="tab" aria-selected="true">
             1단계: 적용가능 감면유형 찾기
           </button>
@@ -240,7 +313,7 @@
           </button>
         </div>
 
-        <div id="reductionPhase1" class="card">
+        <div id="reductionPhase1" class="card animate-item">
           <div id="reductionQuestionArea">
             <div class="step-indicator" id="reductionIndicator" aria-label="진행 단계">
               <div class="step-dot" data-step="1"><span>1</span></div>
@@ -308,7 +381,7 @@
           </div>
         </div>
 
-        <div id="reductionPhase2" class="card" hidden>
+        <div id="reductionPhase2" class="card animate-item" hidden>
           <button type="button" class="step-back-btn" id="reductionPhase2BackBtn">← 이전 단계</button>
           <p class="reduction2-year-label" id="reductionPhase2Year"></p>
 
@@ -328,16 +401,162 @@
         </div>
       </div>
     </section>
+
+    <section id="page-contact" class="page">
+      <div class="subpage-wrap subpage-wrap--wide mx-auto max-w-5xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800">본사 및 환경본부 연락처</h1>
+        <div class="card animate-item">
+          <div class="table-scroll">
+            <table class="data-table contact-table">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">주소</th>
+                  <th scope="col">연락처</th>
+                  <th scope="col">관할지역</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">본사</span>
+                    <span class="contact-org-dept">(폐기물처분부담금부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">인천광역시 서구 환경로 42</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">032-590-5093</span></td>
+                  <td class="contact-col-region" data-label="관할지역">-</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">수도권동부환경본부</span>
+                    <span class="contact-org-dept">(부담금관리부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">경기도 성남시 분당구 장미로 42, 리더스빌딩 6층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">031-590-0631,2</span></td>
+                  <td class="contact-col-region" data-label="관할지역">경기도 일부(가평, 과천, 광주, 구리, 군포, 남양주, 동두천, 성남, 수원, 안성, 안양, 양평, 여주, 오산, 용인, 의왕, 의정부, 이천, 평택, 포천, 하남)</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">수도권서부환경본부</span>
+                    <span class="contact-org-dept">(부담금관리부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">서울특별시 강서구 화곡로68길 82, 강서IT밸리 8층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">02-3153-5451~4</span></td>
+                  <td class="contact-col-region" data-label="관할지역">서울특별시, 인천광역시, 경기도 일부(고양, 광명, 김포, 부천, 시흥, 안산, 양주, 연천, 파주, 화성)</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">부산울산경남환경본부</span>
+                    <span class="contact-org-dept">(부담금관리부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">부산광역시 북구 낙동북로 681번길 34</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">051-366-3742,</span> <span class="contact-phone-group">3729,</span> <span class="contact-phone-group">3746</span></td>
+                  <td class="contact-col-region" data-label="관할지역">부산광역시, 울산광역시, 경상남도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">대구경북환경본부</span>
+                    <span class="contact-org-dept">(부담금관리부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">대구광역시 수성구 무학로 209</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">053-580-7533,</span> <span class="contact-phone-group">7557</span></td>
+                  <td class="contact-col-region" data-label="관할지역">대구광역시, 경상북도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">충청권환경본부</span>
+                    <span class="contact-org-dept">(부담금관리부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">대전광역시 서구 청사로 156, 3층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">042-939-2324,</span> <span class="contact-phone-group">5,</span> <span class="contact-phone-group">8</span></td>
+                  <td class="contact-col-region" data-label="관할지역">대전광역시, 세종특별자치시, 충청남도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">광주전남제주환경본부</span>
+                    <span class="contact-org-dept">(제도운영부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">광주광역시 광산구 무진대로 217, 3층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">062-949-0305</span></td>
+                  <td class="contact-col-region" data-label="관할지역">광주광역시, 전라남도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">강원환경본부</span>
+                    <span class="contact-org-dept">(제도운영부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">강원특별자치도 춘천시 경춘로 2370, 대한교직원공제회관 8층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">033-240-9553</span></td>
+                  <td class="contact-col-region" data-label="관할지역">강원특별자치도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">전북환경본부</span>
+                    <span class="contact-org-dept">(제도운영부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">전북특별자치도 전주시 완산구 서곡로 100</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">063-279-0833</span></td>
+                  <td class="contact-col-region" data-label="관할지역">전북특별자치도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">충북지사</span>
+                    <span class="contact-org-dept">(제도운영부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">충북 청주시 청원구 공항로 150번길 73, KT빌딩 6층</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">043-219-6445</span></td>
+                  <td class="contact-col-region" data-label="관할지역">충청북도</td>
+                </tr>
+                <tr>
+                  <td class="contact-col-category">
+                    <div class="contact-category-cell">
+                    <span class="contact-org-name">제주지사</span>
+                    <span class="contact-org-dept">(자원순환지원부)</span>
+                    </div>
+                  </td>
+                  <td class="contact-col-address" data-label="주소">제주특별자치도 제주시 첨단로 213-4, JDC엘리트빌딩 503호</td>
+                  <td class="contact-col-phone" data-label="연락처"><span class="contact-phone-group">064-723-6542</span></td>
+                  <td class="contact-col-region" data-label="관할지역">제주특별자치도</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="page-calculator" class="page">
-      <div class="subpage-wrap">
-        <button type="button" class="btn-back" data-back="main">← 메인으로</button>
-        <h1 class="page-title">부담금 모의계산기</h1>
-        <div class="card">
+      <div class="subpage-wrap mx-auto max-w-2xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back animate-item" data-back="main">← 메인으로</button>
+        <h1 class="page-title animate-item text-2xl md:text-3xl font-bold text-slate-800">부담금 모의계산기</h1>
+        <div class="card animate-item">
           <form id="calculatorForm" class="form" novalidate>
             <div class="form-group">
               <label class="form-label" for="calculatorYear">처분연도</label>
               <select id="calculatorYear" class="form-select">
                 <option value="" disabled selected>선택하세요</option>
+                <option value="2021">2021</option>
                 <option value="2022">2022</option>
                 <option value="2023">2023</option>
                 <option value="2024">2024</option>
@@ -371,7 +590,6 @@
     </div>
   </div>
 
-  <script src="wasteData.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
