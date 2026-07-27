@@ -2966,12 +2966,192 @@
     }
   }
 
+  function initFaq() {
+    const page = document.getElementById('page-faq');
+    if (!page) {
+      return;
+    }
+
+    const tabsEl = document.getElementById('faqTabs');
+    const contentEl = document.getElementById('faqContent');
+    const accordionEl = document.getElementById('faqAccordion');
+    const categoryTitleEl = document.getElementById('faqCategoryTitle');
+    const loadErrorEl = document.getElementById('faqLoadError');
+    const loadingEl = document.getElementById('faqLoading');
+
+    let faqItems = [];
+    let categories = [];
+    let activeCategory = null;
+
+    function renderFaqAnswerHtml(answerText) {
+      const re = /!\[([^\]]*)\]\(([^)]+)\)/g;
+      let html = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = re.exec(answerText)) !== null) {
+        if (match.index > lastIndex) {
+          html += escapeHtml(answerText.slice(lastIndex, match.index)).replace(/\n/g, '<br>');
+        }
+        html +=
+          '<img class="faq-answer-img" src="' +
+          escapeHtml(match[2]) +
+          '" alt="' +
+          escapeHtml(match[1]) +
+          '" loading="lazy">';
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (lastIndex < answerText.length) {
+        html += escapeHtml(answerText.slice(lastIndex)).replace(/\n/g, '<br>');
+      }
+
+      return html;
+    }
+
+    function buildCategories(items) {
+      const list = [];
+      items.forEach(function (item) {
+        if (list.indexOf(item.category) === -1) {
+          list.push(item.category);
+        }
+      });
+      return list;
+    }
+
+    function showFaqReady() {
+      if (loadingEl) {
+        loadingEl.hidden = true;
+      }
+      if (loadErrorEl) {
+        loadErrorEl.hidden = true;
+      }
+      if (tabsEl) {
+        tabsEl.hidden = false;
+      }
+      if (contentEl) {
+        contentEl.hidden = false;
+      }
+    }
+
+    function showFaqError() {
+      if (loadingEl) {
+        loadingEl.hidden = true;
+      }
+      if (tabsEl) {
+        tabsEl.hidden = true;
+      }
+      if (contentEl) {
+        contentEl.hidden = true;
+      }
+      if (loadErrorEl) {
+        loadErrorEl.hidden = false;
+      }
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      categories.forEach(function (cat) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'faq-tab' + (cat === activeCategory ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', cat === activeCategory ? 'true' : 'false');
+        btn.textContent = cat;
+        btn.addEventListener('click', function () {
+          if (activeCategory === cat) {
+            return;
+          }
+          activeCategory = cat;
+          renderTabs();
+          renderAccordion();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderAccordion() {
+      categoryTitleEl.textContent = activeCategory || '';
+      accordionEl.innerHTML = '';
+
+      const filtered = faqItems.filter(function (item) {
+        return item.category === activeCategory;
+      });
+
+      filtered.forEach(function (item) {
+        const row = document.createElement('div');
+        row.className = 'faq-item';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'faq-question';
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.innerHTML =
+          '<span class="faq-q-badge" aria-hidden="true">Q</span>' +
+          '<span class="faq-question-text">' +
+          escapeHtml(item.question) +
+          '</span>' +
+          '<span class="faq-chevron menu-arrow" aria-hidden="true">›</span>';
+
+        const panel = document.createElement('div');
+        panel.className = 'faq-answer-panel';
+
+        const answerInner = document.createElement('div');
+        answerInner.className = 'faq-answer-body';
+        answerInner.innerHTML = renderFaqAnswerHtml(item.answer);
+
+        panel.appendChild(answerInner);
+        row.appendChild(trigger);
+        row.appendChild(panel);
+        accordionEl.appendChild(row);
+
+        trigger.addEventListener('click', function () {
+          const isOpen = row.classList.contains('is-open');
+          accordionEl.querySelectorAll('.faq-item').forEach(function (el) {
+            el.classList.remove('is-open');
+            const btn = el.querySelector('.faq-question');
+            if (btn) {
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+          if (!isOpen) {
+            row.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    fetch('data/faq.json')
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('load failed');
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error('empty faq');
+        }
+        faqItems = data;
+        categories = buildCategories(data);
+        activeCategory = categories[0] || null;
+        showFaqReady();
+        renderTabs();
+        renderAccordion();
+      })
+      .catch(function () {
+        showFaqError();
+      });
+  }
+
   function initApp() {
     initEligibility();
     initObligator();
     initReduction();
     initCalculator();
     initReportPreview();
+    initFaq();
     playPageEnterAnimation(document.getElementById('page-main'));
   }
 
@@ -2979,5 +3159,7 @@
     .then(initApp)
     .catch(function () {
       console.error('폐기물코드 데이터를 불러오지 못했습니다.');
+      wasteCodes = [];
+      initApp();
     });
 })();

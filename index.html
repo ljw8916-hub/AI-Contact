@@ -111,6 +111,12 @@
             </div>
             <ul class="menu-list space-y-2">
               <li>
+                <button type="button" class="menu-item group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90" data-page="faq" data-breadcrumb="기타 &gt; FAQ">
+                  <span>FAQ</span>
+                  <span class="menu-arrow text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500">›</span>
+                </button>
+              </li>
+              <li>
                 <a
                   href="https://www.re.or.kr/info/listTranPage.do"
                   class="menu-item menu-item--link group flex w-full min-h-[3.25rem] items-center justify-between rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-base font-medium text-slate-600 backdrop-blur-sm transition-all hover:border-blue-400 hover:bg-white/90"
@@ -399,6 +405,24 @@
           <div id="reductionPhase2Result" class="reduction2-results" hidden></div>
           <button type="button" class="btn-text" id="reductionPhase2ResetBtn" hidden>↺ 초기화</button>
         </div>
+      </div>
+    </section>
+
+    <section id="page-faq" class="page faq-page">
+      <div class="subpage-wrap faq-page-wrap mx-auto max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-8">
+        <button type="button" class="btn-back" data-back="main">← 메인으로</button>
+        <h1 class="page-title text-2xl md:text-3xl font-bold text-slate-800">FAQ</h1>
+        <p id="faqLoading" class="faq-loading">FAQ 목록을 불러오는 중입니다…</p>
+        <div id="faqTabs" class="faq-tabs" role="tablist" aria-label="FAQ 분류" hidden></div>
+        <div id="faqContent" class="faq-card card" hidden>
+          <h2 id="faqCategoryTitle" class="faq-category-title"></h2>
+          <div id="faqAccordion" class="faq-accordion"></div>
+        </div>
+        <p id="faqLoadError" class="faq-load-error" hidden>
+          FAQ 데이터를 불러오지 못했습니다. <code>index.html</code>을 더블클릭해 여는 대신
+          로컬 웹 서버(<code>scripts/serve.ps1</code>)로 실행하거나, 프로젝트에
+          <code>data/faq.json</code>이 있는지 확인해 주세요.
+        </p>
       </div>
     </section>
 
